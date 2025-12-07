@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPro — учебная букмекерская контора</title>
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">
+            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            Bet<span>Pro</span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="index.html" class="nav__link nav__link--active">Главная</a>
+            <a href="live.html" class="nav__link">Live</a>
+            <a href="line.html" class="nav__link">Линия</a>
+            <a href="bonuses.html" class="nav__link">Бонусы</a>
+            <a href="register.html" class="nav__link">Регистрация</a>
+            <a href="contacts.html" class="nav__link">Контакты</a>
+        </nav>
+
+        <div class="header__auth">
+            <a class="btn btn--ghost" href="register.html">Войти</a>
+            <a class="btn btn--primary" href="register.html">Регистрация</a>
+        </div>
+
+        <button class="burger" id="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <!-- HERO -->
+    <section class="promo">
+        <div class="container promo__inner">
+            <div>
+                <p class="promo__badge">Учебный проект по фронтенду</p>
+                <h1 class="promo__title">BetPro — макет букмекерской конторы</h1>
+                <p class="promo__text">
+                    Этот сайт создан как курсовая работа по дисциплине «Frontend‑разработка».
+                    BetPro показывает, как сделать многстраничный сайт с адаптивной вёрсткой,
+                    JavaScript‑логикой и единой визуальной стилистикой.
+                    Все события и коэффициенты выдуманы, реальные ставки не принимаются.
+                </p>
+                <div class="promo__actions">
+                    <a href="register.html" class="btn btn--primary">Создать демо‑аккаунт</a>
+                    <a href="live.html" class="btn btn--ghost">Перейти в Live‑линию</a>
+                </div>
+                <p class="promo__age">
+                    18+. Азартные игры могут быть вредны. BetPro — учебный макет, используется только в образовательных целях.
+                </p>
+            </div>
+
+            <aside class="promo__widget">
+                <h2 class="promo__widget-title">Ближайшие демо‑события</h2>
+                <ul class="promo__widget-list">
+                    <li class="promo__widget-item">
+                        <span>Футбол • АПЛ</span>
+                        <strong>BetPro United — Code City</strong>
+                        <span class="promo__odd">1.95 • 3.40 • 3.80</span>
+                    </li>
+                    <li class="promo__widget-item">
+                        <span>Киберспорт • CS2</span>
+                        <strong>Front Devs — FullStack Five</strong>
+                        <span class="promo__odd">1.70 • 2.05</span>
+                    </li>
+                    <li class="promo__widget-item">
+                        <span>Теннис • BetPro Open</span>
+                        <strong>Иванов — Смирнов</strong>
+                        <span class="promo__odd">2.30 • 1.60</span>
+                    </li>
+                </ul>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ЧТО РЕАЛИЗОВАНО -->
+    <section class="section section--alt">
+        <div class="container">
+            <div class="section__head">
+                <h2 class="section__title">Что реализовано для курсовой</h2>
+                <p class="section__subtitle">
+                    BetPro полностью закрывает требования: несколько страниц, навигация между ними,
+                    JavaScript‑логика и адаптивная вёрстка под разные устройства.
+                </p>
+            </div>
+
+            <div class="bonus-grid">
+                <article class="bonus-card">
+                    <h3 class="bonus-card__title">Многстраничный сайт</h3>
+                    <p class="bonus-card__text">
+                        Проект состоит из шести страниц: главная, Live, линия, бонусы, регистрация и контакты.
+                    </p>
+                    <ul class="bonus-card__list">
+                        <li>5+ веб‑страниц</li>
+                        <li>Общий хедер и футер</li>
+                        <li>Единый стиль BetPro</li>
+                    </ul>
+                </article>
+
+                <article class="bonus-card">
+                    <h3 class="bonus-card__title">JavaScript‑логика</h3>
+                    <p class="bonus-card__text">
+                        JS используется для работы Live‑фильтров, модального окна ставки,
+                        валидации форм регистрации и обратной связи.
+                    </p>
+                    <ul class="bonus-card__list">
+                        <li>Фильтрация матчей по видам спорта</li>
+                        <li>Модальное окно демо‑ставки</li>
+                        <li>Проверка данных форм</li>
+                    </ul>
+                </article>
+
+                <article class="bonus-card">
+                    <h3 class="bonus-card__title">Адаптив и оптимизация</h3>
+                    <p class="bonus-card__text">
+                        Вёрстка подстраивается под мобильные, планшеты и десктопы
+                        за счёт flex, grid и медиа‑запросов.
+                    </p>
+                    <ul class="bonus-card__list">
+                        <li>Мобильное меню‑бургер</li>
+                        <li>Grid‑сетки для карточек</li>
+                        <li>Один CSS и JS на весь сайт</li>
+                    </ul>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- О ПРОЕКТЕ -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section__head">
+                <h2 class="section__title">О проекте BetPro</h2>
+                <p class="section__subtitle">
+                    Краткое описание структуры сайта и того, что можно показать преподавателю на защите.
+                </p>
+            </div>
+
+            <p>
+                BetPro задуман как простой, но наглядный пример онлайн‑сервиса.
+                По дизайну он напоминает современные букмекерские конторы,
+                но работает только в демо‑режиме. Вся логика реализована на стороне клиента:
+                никакого backend’а и реальных платежей здесь нет.
+            </p>
+
+            <p>
+                Проект можно использовать как шаблон: заменить тематику (кино, музыка, интернет‑магазин),
+                оставить существующую архитектуру страниц и JavaScript‑функционал, подключить настоящий сервер
+                или API — и получится полноценное приложение.
+            </p>
+
+            <table class="about-table">
+                <thead>
+                <tr>
+                    <th>Страница</th>
+                    <th>Назначение</th>
+                    <th>Ключевые элементы</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr>
+                    <td>Главная (index.html)</td>
+                    <td>Презентация проекта и навигация по разделам.</td>
+                    <td>Hero‑блок, список возможностей, таблица структуры сайта.</td>
+                </tr>
+                <tr>
+                    <td>Live (live.html)</td>
+                    <td>Демо‑live‑ставки.</td>
+                    <td>Фильтр по видам спорта, модальное окно купона, расчёт выигрыша.</td>
+                </tr>
+                <tr>
+                    <td>Линия (line.html)</td>
+                    <td>Предматчевая линия.</td>
+                    <td>Grid‑сетка, несколько видов спорта, коэффициенты.</td>
+                </tr>
+                <tr>
+                    <td>Бонусы (bonuses.html)</td>
+                    <td>Промо‑предложения.</td>
+                    <td>Карточки бонусов, списки условий, hover‑анимации.</td>
+                </tr>
+                <tr>
+                    <td>Регистрация (register.html)</td>
+                    <td>Создание демо‑аккаунта.</td>
+                    <td>Форма, валидация на JS, чекбокс согласия с правилами.</td>
+                </tr>
+                <tr>
+                    <td>Контакты и FAQ (contacts.html)</td>
+                    <td>Ответы на вопросы и обратная связь.</td>
+                    <td>Блок FAQ, форма обратной связи, JS‑обработка отправки.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__col">
+            <div class="logo logo--footer">Bet<span>Pro</span></div>
+            <p class="footer__text">
+                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+            </p>
+            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+        </div>
+        <div class="footer__col">
+            <h3 class="footer__title">Разделы</h3>
+            <ul class="footer__list">
+                <li><a href="live.html">Live</a></li>
+                <li><a href="line.html">Линия</a></li>
+                <li><a href="bonuses.html">Бонусы</a></li>
+                <li><a href="register.html">Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h3 class="footer__title">Для курсовой</h3>
+            <ul class="footer__list">
+                <li>HTML5 разметка</li>
+                <li>CSS3 (flex, grid, адаптив)</li>
+                <li>JavaScript (модалки, фильтры, формы)</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+            <span>© 2025 BetPro Demo.</span>
+            <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

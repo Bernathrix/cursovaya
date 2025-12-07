@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPro — линия событий</title>
+    <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+    <div class="container header__inner">
+        <a href="index.html" class="logo">
+            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            Bet<span>Pro</span>
+        </a>
+
+        <nav class="nav" id="nav">
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="live.html" class="nav__link">Live</a>
+            <a href="line.html" class="nav__link nav__link--active">Линия</a>
+            <a href="bonuses.html" class="nav__link">Бонусы</a>
+            <a href="register.html" class="nav__link">Регистрация</a>
+            <a href="contacts.html" class="nav__link">Контакты</a>
+        </nav>
+
+        <div class="header__auth">
+            <a class="btn btn--ghost" href="register.html">Войти</a>
+            <a class="btn btn--primary" href="register.html">Регистрация</a>
+        </div>
+
+        <button class="burger" id="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main>
+    <section class="section section--alt" id="line">
+        <div class="container">
+            <div class="section__head">
+                <h1 class="section__title">Предматчевая линия BetPro</h1>
+                <p class="section__subtitle">
+                    Здесь показан пример классической линии: разные виды спорта, турниры и набор матчей с коэффициентами.
+                </p>
+            </div>
+
+            <div class="line-grid">
+                <div class="line-card">
+                    <h3 class="line-card__title">Футбол • Испания</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            Барселона — Реал Мадрид
+                            <span class="line-card__odds">2.10 • 3.60 • 3.00</span>
+                        </li>
+                        <li>
+                            Атлетико — Валенсия
+                            <span class="line-card__odds">1.95 • 3.40 • 4.20</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="line-card">
+                    <h3 class="line-card__title">Баскетбол • NBA</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            Lakers — Warriors
+                            <span class="line-card__odds">1.80 • 2.05</span>
+                        </li>
+                        <li>
+                            Nets — Celtics
+                            <span class="line-card__odds">2.40 • 1.60</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="line-card">
+                    <h3 class="line-card__title">Киберспорт • Dota 2</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            Radiant Stack — Dire Stack
+                            <span class="line-card__odds">1.65 • 2.20</span>
+                        </li>
+                        <li>
+                            Mid Only — Jungle AFK
+                            <span class="line-card__odds">1.90 • 1.90</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="line-card">
+                    <h3 class="line-card__title">Теннис • ATP</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            Федоров — Петров
+                            <span class="line-card__odds">1.55 • 2.40</span>
+                        </li>
+                        <li>
+                            Кузнецов — Новиков
+                            <span class="line-card__odds">2.05 • 1.75</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="line-card">
+                    <h3 class="line-card__title">Хоккей • КХЛ</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            Ак Барс — СКА
+                            <span class="line-card__odds">2.30 • 3.20 • 2.70</span>
+                        </li>
+                        <li>
+                            ЦСКА — Динамо
+                            <span class="line-card__odds">1.90 • 3.50 • 3.90</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="line-card">
+                    <h3 class="line-card__title">Киберспорт • CS2</h3>
+                    <ul class="line-card__list">
+                        <li>
+                            BetPro Five — Code Masters
+                            <span class="line-card__odds">1.70 • 2.05</span>
+                        </li>
+                        <li>
+                            HTML Heroes — JS Ninjas
+                            <span class="line-card__odds">2.60 • 1.55</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="footer">
+    <div class="container footer__inner">
+        <div class="footer__col">
+            <div class="logo logo--footer">Bet<span>Pro</span></div>
+            <p class="footer__text">
+                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+            </p>
+            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+        </div>
+        <div class="footer__col">
+            <h3 class="footer__title">Разделы</h3>
+            <ul class="footer__list">
+                <li><a href="live.html">Live</a></li>
+                <li><a href="line.html">Линия</a></li>
+                <li><a href="bonuses.html">Бонусы</a></li>
+                <li><a href="register.html">Регистрация</a></li>
+            </ul>
+        </div>
+        <div class="footer__col">
+            <h3 class="footer__title">Особенности</h3>
+            <ul class="footer__list">
+                <li>Сетка на CSS Grid</li>
+                <li>Несколько видов спорта</li>
+                <li>Эффект адаптива</li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer__bottom">
+        <div class="container footer__bottom-inner">
+            <span>© 2025 BetPro Demo.</span>
+            <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

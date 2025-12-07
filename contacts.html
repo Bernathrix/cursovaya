@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BetPro — контакты и FAQ</title>
+  <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo">
+      <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+      Bet<span>Pro</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <a href="index.html" class="nav__link">Главная</a>
+      <a href="live.html" class="nav__link">Live</a>
+      <a href="line.html" class="nav__link">Линия</a>
+      <a href="bonuses.html" class="nav__link">Бонусы</a>
+      <a href="register.html" class="nav__link">Регистрация</a>
+      <a href="contacts.html" class="nav__link nav__link--active">Контакты</a>
+    </nav>
+
+    <div class="header__auth">
+      <a class="btn btn--ghost" href="register.html">Войти</a>
+      <a class="btn btn--primary" href="register.html">Регистрация</a>
+    </div>
+
+    <button class="burger" id="burger" aria-label="Открыть меню">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="section section--alt" id="faq">
+    <div class="container">
+      <div class="section__head">
+        <h1 class="section__title">Частые вопросы о BetPro</h1>
+        <p class="section__subtitle">
+          Этот раздел объясняет, что проект учебный, и отвечает на базовые вопросы.
+        </p>
+      </div>
+
+      <div class="faq">
+        <details class="faq__item" open>
+          <summary class="faq__question">Это настоящая букмекерская контора?</summary>
+          <p class="faq__answer">
+            Нет. BetPro — учебный проект для демонстрации фронтенд‑навыков.
+            Реальные ставки и платежи не принимаются, все коэффициенты и события выдуманы.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Какие технологии используются?</summary>
+          <p class="faq__answer">
+            В проекте использованы HTML5, CSS3 (flex, grid, адаптив) и чистый JavaScript
+            для клиентской логики: фильтры, модальные окна, валидация форм.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Можно ли переиспользовать BetPro как шаблон?</summary>
+          <p class="faq__answer">
+            Да, структуру легко адаптировать под любую тематику: поменять тексты, цвета, типы событий
+            и подключить собственный backend, если это потребуется.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contacts">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">Форма обратной связи (демо)</h2>
+        <p class="section__subtitle">
+          Пример простой формы без реальной отправки данных. Вся логика работает на JavaScript.
+        </p>
+      </div>
+
+      <form class="form form--narrow" id="contact-form">
+        <div class="form__field">
+          <label for="contact-name">Имя</label>
+          <input type="text" id="contact-name" placeholder="Ваше имя" required />
+        </div>
+        <div class="form__field">
+          <label for="contact-message">Сообщение</label>
+          <textarea id="contact-message" rows="3" placeholder="Ваш вопрос по проекту" required></textarea>
+        </div>
+        <button type="submit" class="btn btn--ghost form__submit">Отправить (демо)</button>
+        <p class="form__note">
+          При отправке форма просто показывает сообщение об успехе — имитация отправки.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <div class="logo logo--footer">Bet<span>Pro</span></div>
+      <p class="footer__text">
+        BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+      </p>
+      <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+    </div>
+    <div class="footer__col">
+      <h3 class="footer__title">Разделы</h3>
+      <ul class="footer__list">
+        <li><a href="live.html">Live</a></li>
+        <li><a href="line.html">Линия</a></li>
+        <li><a href="bonuses.html">Бонусы</a></li>
+        <li><a href="register.html">Регистрация</a></li>
+      </ul>
+    </div>
+    <div class="footer__col">
+      <h3 class="footer__title">JS‑логика</h3>
+      <ul class="footer__list">
+        <li>Обработка формы контактов</li>
+        <li>Сообщения пользователю</li>
+        <li>Работа без backend‑части</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <div class="container footer__bottom-inner">
+      <span>© 2025 BetPro Demo.</span>
+      <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
