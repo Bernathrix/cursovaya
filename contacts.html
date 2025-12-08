@@ -12,7 +12,7 @@
 <header class="header">
   <div class="container header__inner">
     <a href="index.html" class="logo">
-      <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+      <img src="favicon.png" alt="BetPro" class="logo__icon" />
       Bet<span>Pro</span>
     </a>
 
@@ -23,9 +23,24 @@
       <a href="bonuses.html" class="nav__link">Бонусы</a>
       <a href="register.html" class="nav__link">Регистрация</a>
       <a href="contacts.html" class="nav__link nav__link--active">Контакты</a>
+
+      <div
+              class="nav__notifications-placeholder"
+              id="nav-notifications-placeholder"
+      ></div>
     </nav>
 
     <div class="header__auth">
+      <button
+              class="btn-icon notify-btn notify-btn--has-unread"
+              id="notify-btn"
+              type="button"
+              aria-label="Открыть уведомления"
+      >
+        <span class="notify-btn__icon">🔔</span>
+        <span class="notify-btn__dot"></span>
+      </button>
+
       <a class="btn btn--ghost" href="register.html">Войти</a>
       <a class="btn btn--primary" href="register.html">Регистрация</a>
     </div>
@@ -40,34 +55,46 @@
   <section class="section section--alt" id="faq">
     <div class="container">
       <div class="section__head">
-        <h1 class="section__title">Частые вопросы о BetPro</h1>
+        <h1 class="section__title">Частые вопросы</h1>
         <p class="section__subtitle">
-          Этот раздел объясняет, что проект учебный, и отвечает на базовые вопросы.
+          Ответы на основные вопросы о сервисе BetPro, ставках и бонусах.
         </p>
       </div>
 
       <div class="faq">
         <details class="faq__item" open>
-          <summary class="faq__question">Это настоящая букмекерская контора?</summary>
+          <summary class="faq__question">Что такое BetPro?</summary>
           <p class="faq__answer">
-            Нет. BetPro — учебный проект для демонстрации фронтенд‑навыков.
-            Реальные ставки и платежи не принимаются, все коэффициенты и события выдуманы.
+            BetPro — платформа для ставок на спорт и киберспорт. Вы можете
+            заключать пари по линии и в Live, использовать бонусы и отслеживать
+            историю ставок в личном кабинете.
           </p>
         </details>
 
         <details class="faq__item">
-          <summary class="faq__question">Какие технологии используются?</summary>
+          <summary class="faq__question">В чём разница между линией и Live?</summary>
           <p class="faq__answer">
-            В проекте использованы HTML5, CSS3 (flex, grid, адаптив) и чистый JavaScript
-            для клиентской логики: фильтры, модальные окна, валидация форм.
+            Линия — это ставки до начала матчей с заранее установленными
+            коэффициентами. Live позволяет делать ставки во время матча, когда
+            коэффициенты динамически меняются в зависимости от хода игры.
           </p>
         </details>
 
         <details class="faq__item">
-          <summary class="faq__question">Можно ли переиспользовать BetPro как шаблон?</summary>
+          <summary class="faq__question">Есть ли возрастные ограничения?</summary>
           <p class="faq__answer">
-            Да, структуру легко адаптировать под любую тематику: поменять тексты, цвета, типы событий
-            и подключить собственный backend, если это потребуется.
+            Сервис предназначен только для пользователей старше 18 лет. Мы
+            рекомендуем относиться к ставкам ответственно и не превышать
+            заранее установленные лимиты.
+          </p>
+        </details>
+
+        <details class="faq__item">
+          <summary class="faq__question">Как работают бонусы?</summary>
+          <p class="faq__answer">
+            На BetPro доступны бонусы на первый депозит, усиление экспрессов,
+            кэшбэк и другие предложения. Детальные условия указаны в разделе
+            «Бонусы» и в правилах акций.
           </p>
         </details>
       </div>
@@ -77,24 +104,37 @@
   <section class="section" id="contacts">
     <div class="container">
       <div class="section__head">
-        <h2 class="section__title">Форма обратной связи (демо)</h2>
+        <h2 class="section__title">Связь с BetPro</h2>
         <p class="section__subtitle">
-          Пример простой формы без реальной отправки данных. Вся логика работает на JavaScript.
+          Если у вас есть вопросы по работе сервиса, напишите нам через форму
+          ниже — мы стараемся отвечать как можно быстрее.
         </p>
       </div>
 
       <form class="form form--narrow" id="contact-form">
         <div class="form__field">
           <label for="contact-name">Имя</label>
-          <input type="text" id="contact-name" placeholder="Ваше имя" required />
+          <input
+                  type="text"
+                  id="contact-name"
+                  placeholder="Ваше имя"
+                  required
+          />
         </div>
         <div class="form__field">
           <label for="contact-message">Сообщение</label>
-          <textarea id="contact-message" rows="3" placeholder="Ваш вопрос по проекту" required></textarea>
+          <textarea
+                  id="contact-message"
+                  rows="3"
+                  placeholder="Ваш вопрос или комментарий"
+                  required
+          ></textarea>
         </div>
-        <button type="submit" class="btn btn--ghost form__submit">Отправить (демо)</button>
+        <button type="submit" class="btn btn--ghost form__submit">
+          Отправить
+        </button>
         <p class="form__note">
-          При отправке форма просто показывает сообщение об успехе — имитация отправки.
+          Указывайте как можно больше деталей, чтобы мы могли быстрее помочь.
         </p>
       </form>
     </div>
@@ -106,9 +146,11 @@
     <div class="footer__col">
       <div class="logo logo--footer">Bet<span>Pro</span></div>
       <p class="footer__text">
-        BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+        BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
       </p>
-      <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+      <p class="footer__age">
+        18+ Азартные игры могут быть вредны. Играйте ответственно.
+      </p>
     </div>
     <div class="footer__col">
       <h3 class="footer__title">Разделы</h3>
@@ -120,20 +162,57 @@
       </ul>
     </div>
     <div class="footer__col">
-      <h3 class="footer__title">JS‑логика</h3>
+      <h3 class="footer__title">Сервис BetPro</h3>
       <ul class="footer__list">
-        <li>Обработка формы контактов</li>
-        <li>Сообщения пользователю</li>
-        <li>Работа без backend‑части</li>
+        <li>Поддержка игроков</li>
+        <li>Ответственная игра</li>
+        <li>Актуальная информация</li>
       </ul>
     </div>
   </div>
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <span>© 2025 BetPro Demo.</span>
+      <span>© 2025 BetPro.</span>
       <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
     </div>
   </div>
 </footer>
+
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+  <div class="notifications__header">
+    <span>Уведомления</span>
+    <button
+            class="notifications__close"
+            id="notifications-close"
+            aria-label="Закрыть уведомления"
+    >
+      ×
+    </button>
+  </div>
+  <ul class="notifications__list">
+    <li class="notifications__item notifications__item--unread">
+      <span class="notifications__title">Свяжитесь с нами</span>
+      <span class="notifications__text">
+        Используйте форму обратной связи, если у вас есть вопросы по сервиса.
+      </span>
+      <span class="notifications__time">только что</span>
+    </li>
+    <li class="notifications__item">
+      <span class="notifications__title">FAQ обновлён</span>
+      <span class="notifications__text">
+        Мы добавили новые ответы на популярные вопросы игроков.
+      </span>
+      <span class="notifications__time">сегодня</span>
+    </li>
+    <li class="notifications__item">
+      <span class="notifications__title">Ответственная игра</span>
+      <span class="notifications__text">
+        Помните, что ставки — это развлечение, а не способ заработка.
+      </span>
+      <span class="notifications__time">вчера</span>
+    </li>
+  </ul>
+</div>
 </body>
 </html>

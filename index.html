@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BetPro — учебная букмекерская контора</title>
+    <title>BetPro — ставки на спорт и киберспорт</title>
     <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -12,7 +12,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="index.html" class="logo">
-            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            <img src="favicon.png" alt="BetPro" class="logo__icon" />
             Bet<span>Pro</span>
         </a>
 
@@ -23,9 +23,24 @@
             <a href="bonuses.html" class="nav__link">Бонусы</a>
             <a href="register.html" class="nav__link">Регистрация</a>
             <a href="contacts.html" class="nav__link">Контакты</a>
+
+            <div
+                    class="nav__notifications-placeholder"
+                    id="nav-notifications-placeholder"
+            ></div>
         </nav>
 
         <div class="header__auth">
+            <button
+                    class="btn-icon notify-btn notify-btn--has-unread"
+                    id="notify-btn"
+                    type="button"
+                    aria-label="Открыть уведомления"
+            >
+                <span class="notify-btn__icon">🔔</span>
+                <span class="notify-btn__dot"></span>
+            </button>
+
             <a class="btn btn--ghost" href="register.html">Войти</a>
             <a class="btn btn--primary" href="register.html">Регистрация</a>
         </div>
@@ -41,25 +56,24 @@
     <section class="promo">
         <div class="container promo__inner">
             <div>
-                <p class="promo__badge">Учебный проект по фронтенду</p>
-                <h1 class="promo__title">BetPro — макет букмекерской конторы</h1>
+                <p class="promo__badge">Ставки на спорт и киберспорт</p>
+                <h1 class="promo__title">BetPro — современная платформа для ставок</h1>
                 <p class="promo__text">
-                    Этот сайт создан как курсовая работа по дисциплине «Frontend‑разработка».
-                    BetPro показывает, как сделать многстраничный сайт с адаптивной вёрсткой,
-                    JavaScript‑логикой и единой визуальной стилистикой.
-                    Все события и коэффициенты выдуманы, реальные ставки не принимаются.
+                    Делайте ставки на футбол, теннис, хоккей, баскетбол и топовые
+                    киберспортивные турниры. Удобный интерфейс, быстрый доступ к линии и
+                    Live, понятный купон и система бонусов для активных игроков.
                 </p>
                 <div class="promo__actions">
-                    <a href="register.html" class="btn btn--primary">Создать демо‑аккаунт</a>
+                    <a href="register.html" class="btn btn--primary">Создать аккаунт</a>
                     <a href="live.html" class="btn btn--ghost">Перейти в Live‑линию</a>
                 </div>
                 <p class="promo__age">
-                    18+. Азартные игры могут быть вредны. BetPro — учебный макет, используется только в образовательных целях.
+                    18+. Азартные игры могут быть вредны. Играйте ответственно.
                 </p>
             </div>
 
             <aside class="promo__widget">
-                <h2 class="promo__widget-title">Ближайшие демо‑события</h2>
+                <h2 class="promo__widget-title">Ближайшие события</h2>
                 <ul class="promo__widget-list">
                     <li class="promo__widget-item">
                         <span>Футбол • АПЛ</span>
@@ -81,80 +95,75 @@
         </div>
     </section>
 
-    <!-- ЧТО РЕАЛИЗОВАНО -->
+    <!-- Преимущества -->
     <section class="section section--alt">
         <div class="container">
             <div class="section__head">
-                <h2 class="section__title">Что реализовано для курсовой</h2>
+                <h2 class="section__title">Почему BetPro удобно</h2>
                 <p class="section__subtitle">
-                    BetPro полностью закрывает требования: несколько страниц, навигация между ними,
-                    JavaScript‑логика и адаптивная вёрстка под разные устройства.
+                    Всё, что нужно игроку: широкая линия, Live‑ставки, бонусы и быстрый
+                    доступ к нужным событиям с любого устройства.
                 </p>
             </div>
 
             <div class="bonus-grid">
                 <article class="bonus-card">
-                    <h3 class="bonus-card__title">Многстраничный сайт</h3>
+                    <h3 class="bonus-card__title">Широкая линия</h3>
                     <p class="bonus-card__text">
-                        Проект состоит из шести страниц: главная, Live, линия, бонусы, регистрация и контакты.
+                        Ставки на топ‑лиги и локальные турниры: футбол, хоккей, баскетбол,
+                        теннис и киберспорт.
                     </p>
                     <ul class="bonus-card__list">
-                        <li>5+ веб‑страниц</li>
-                        <li>Общий хедер и футер</li>
-                        <li>Единый стиль BetPro</li>
+                        <li>Футбол: национальные чемпионаты и еврокубки</li>
+                        <li>Теннис: ATP, WTA, челленджеры</li>
+                        <li>Киберспорт: CS2, Dota 2, другие дисциплины</li>
                     </ul>
                 </article>
 
                 <article class="bonus-card">
-                    <h3 class="bonus-card__title">JavaScript‑логика</h3>
+                    <h3 class="bonus-card__title">Live‑ставки и статистика</h3>
                     <p class="bonus-card__text">
-                        JS используется для работы Live‑фильтров, модального окна ставки,
-                        валидации форм регистрации и обратной связи.
+                        События в режиме реального времени с актуальными коэффициентами и
+                        быстрым обновлением.
                     </p>
                     <ul class="bonus-card__list">
-                        <li>Фильтрация матчей по видам спорта</li>
-                        <li>Модальное окно демо‑ставки</li>
-                        <li>Проверка данных форм</li>
+                        <li>Ставки по ходу матча</li>
+                        <li>Купон в один клик</li>
+                        <li>Удобная навигация по видам спорта</li>
                     </ul>
                 </article>
 
                 <article class="bonus-card">
-                    <h3 class="bonus-card__title">Адаптив и оптимизация</h3>
+                    <h3 class="bonus-card__title">Бонусы и акции</h3>
                     <p class="bonus-card__text">
-                        Вёрстка подстраивается под мобильные, планшеты и десктопы
-                        за счёт flex, grid и медиа‑запросов.
+                        Приветственные предложения, повышенные коэффициенты на экспрессы и
+                        дополнительные бонусы для активных игроков.
                     </p>
                     <ul class="bonus-card__list">
-                        <li>Мобильное меню‑бургер</li>
-                        <li>Grid‑сетки для карточек</li>
-                        <li>Один CSS и JS на весь сайт</li>
+                        <li>Бонус на первый депозит</li>
+                        <li>Усиление экспрессов</li>
+                        <li>Персональные предложения</li>
                     </ul>
                 </article>
             </div>
         </div>
     </section>
 
-    <!-- О ПРОЕКТЕ -->
+    <!-- Разделы BetPro -->
     <section class="section" id="about">
         <div class="container">
             <div class="section__head">
-                <h2 class="section__title">О проекте BetPro</h2>
+                <h2 class="section__title">Разделы BetPro</h2>
                 <p class="section__subtitle">
-                    Краткое описание структуры сайта и того, что можно показать преподавателю на защите.
+                    Платформа разделена на несколько основных страниц, чтобы нужные
+                    функции всегда были под рукой.
                 </p>
             </div>
 
             <p>
-                BetPro задуман как простой, но наглядный пример онлайн‑сервиса.
-                По дизайну он напоминает современные букмекерские конторы,
-                но работает только в демо‑режиме. Вся логика реализована на стороне клиента:
-                никакого backend’а и реальных платежей здесь нет.
-            </p>
-
-            <p>
-                Проект можно использовать как шаблон: заменить тематику (кино, музыка, интернет‑магазин),
-                оставить существующую архитектуру страниц и JavaScript‑функционал, подключить настоящий сервер
-                или API — и получится полноценное приложение.
+                На BetPro вы можете ставить заранее по линии или в режиме Live,
+                активировать бонусы, управлять аккаунтом и связываться с поддержкой.
+                Структура сервиса остаётся простой и понятной на любом устройстве.
             </p>
 
             <table class="about-table">
@@ -162,39 +171,39 @@
                 <tr>
                     <th>Страница</th>
                     <th>Назначение</th>
-                    <th>Ключевые элементы</th>
+                    <th>Что вы найдёте</th>
                 </tr>
                 </thead>
                 <tbody>
                 <tr>
-                    <td>Главная (index.html)</td>
-                    <td>Презентация проекта и навигация по разделам.</td>
-                    <td>Hero‑блок, список возможностей, таблица структуры сайта.</td>
+                    <td>Главная</td>
+                    <td>Стартовая страница сервиса.</td>
+                    <td>Актуальные события, обзор возможностей и быстрый переход в разделы.</td>
                 </tr>
                 <tr>
-                    <td>Live (live.html)</td>
-                    <td>Демо‑live‑ставки.</td>
-                    <td>Фильтр по видам спорта, модальное окно купона, расчёт выигрыша.</td>
+                    <td>Live</td>
+                    <td>Ставки по ходу матчей.</td>
+                    <td>Текущие события, коэффициенты и оформление купона в один клик.</td>
                 </tr>
                 <tr>
-                    <td>Линия (line.html)</td>
-                    <td>Предматчевая линия.</td>
-                    <td>Grid‑сетка, несколько видов спорта, коэффициенты.</td>
+                    <td>Линия</td>
+                    <td>Предматчевые ставки.</td>
+                    <td>Список турниров и матчей заранее с фиксированными коэффициентами.</td>
                 </tr>
                 <tr>
-                    <td>Бонусы (bonuses.html)</td>
-                    <td>Промо‑предложения.</td>
-                    <td>Карточки бонусов, списки условий, hover‑анимации.</td>
+                    <td>Бонусы</td>
+                    <td>Акции и спецпредложения.</td>
+                    <td>Бонус на депозит, усиление экспрессов, кэшбэк и другие опции.</td>
                 </tr>
                 <tr>
-                    <td>Регистрация (register.html)</td>
-                    <td>Создание демо‑аккаунта.</td>
-                    <td>Форма, валидация на JS, чекбокс согласия с правилами.</td>
+                    <td>Регистрация</td>
+                    <td>Создание аккаунта.</td>
+                    <td>Форма для новых игроков и выбор приветственного бонуса.</td>
                 </tr>
                 <tr>
-                    <td>Контакты и FAQ (contacts.html)</td>
-                    <td>Ответы на вопросы и обратная связь.</td>
-                    <td>Блок FAQ, форма обратной связи, JS‑обработка отправки.</td>
+                    <td>Контакты</td>
+                    <td>Связь и полезная информация.</td>
+                    <td>Ответы на частые вопросы и форма для обращения в поддержку.</td>
                 </tr>
                 </tbody>
             </table>
@@ -207,9 +216,11 @@
         <div class="footer__col">
             <div class="logo logo--footer">Bet<span>Pro</span></div>
             <p class="footer__text">
-                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+                BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
             </p>
-            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+            <p class="footer__age">
+                18+ Азартные игры могут быть вредны. Играйте ответственно.
+            </p>
         </div>
         <div class="footer__col">
             <h3 class="footer__title">Разделы</h3>
@@ -221,20 +232,57 @@
             </ul>
         </div>
         <div class="footer__col">
-            <h3 class="footer__title">Для курсовой</h3>
+            <h3 class="footer__title">Сервис BetPro</h3>
             <ul class="footer__list">
-                <li>HTML5 разметка</li>
-                <li>CSS3 (flex, grid, адаптив)</li>
-                <li>JavaScript (модалки, фильтры, формы)</li>
+                <li>Ставки по линии и Live</li>
+                <li>Бонусы и акции</li>
+                <li>Поддержка игроков</li>
             </ul>
         </div>
     </div>
     <div class="footer__bottom">
         <div class="container footer__bottom-inner">
-            <span>© 2025 BetPro Demo.</span>
+            <span>© 2025 BetPro.</span>
             <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
         </div>
     </div>
 </footer>
+
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+    <div class="notifications__header">
+        <span>Уведомления</span>
+        <button
+                class="notifications__close"
+                id="notifications-close"
+                aria-label="Закрыть уведомления"
+        >
+            ×
+        </button>
+    </div>
+    <ul class="notifications__list">
+        <li class="notifications__item notifications__item--unread">
+            <span class="notifications__title">Добро пожаловать в BetPro</span>
+            <span class="notifications__text">
+        Откройте раздел Live, соберите купон и следите за ходом событий.
+      </span>
+            <span class="notifications__time">только что</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Новый бонус для экспрессов</span>
+            <span class="notifications__text">
+        Добавьте от 3 событий в купон, чтобы получить повышенный коэффициент.
+      </span>
+            <span class="notifications__time">сегодня</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Ответственная игра</span>
+            <span class="notifications__text">
+        Ставки доступны только пользователям 18+. Играйте осознанно.
+      </span>
+            <span class="notifications__time">вчера</span>
+        </li>
+    </ul>
+</div>
 </body>
 </html>

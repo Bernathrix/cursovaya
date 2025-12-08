@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BetPro — регистрация демо‑аккаунта</title>
+    <title>BetPro — регистрация</title>
     <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -12,7 +12,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="index.html" class="logo">
-            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            <img src="favicon.png" alt="BetPro" class="logo__icon" />
             Bet<span>Pro</span>
         </a>
 
@@ -23,9 +23,24 @@
             <a href="bonuses.html" class="nav__link">Бонусы</a>
             <a href="register.html" class="nav__link nav__link--active">Регистрация</a>
             <a href="contacts.html" class="nav__link">Контакты</a>
+
+            <div
+                    class="nav__notifications-placeholder"
+                    id="nav-notifications-placeholder"
+            ></div>
         </nav>
 
         <div class="header__auth">
+            <button
+                    class="btn-icon notify-btn notify-btn--has-unread"
+                    id="notify-btn"
+                    type="button"
+                    aria-label="Открыть уведомления"
+            >
+                <span class="notify-btn__icon">🔔</span>
+                <span class="notify-btn__dot"></span>
+            </button>
+
             <a class="btn btn--ghost" href="register.html">Войти</a>
             <a class="btn btn--primary" href="register.html">Регистрация</a>
         </div>
@@ -40,10 +55,10 @@
     <section class="section section--alt">
         <div class="container">
             <div class="section__head">
-                <h1 class="section__title">Регистрация демо‑аккаунта BetPro</h1>
+                <h1 class="section__title">Регистрация в BetPro</h1>
                 <p class="section__subtitle">
-                    Эта форма показывает работу валидации на JavaScript: проверка email, логина, пароля,
-                    возраста и согласия с правилами.
+                    Создайте аккаунт, чтобы делать ставки по линии и в Live,
+                    пользоваться бонусами и отслеживать историю игры.
                 </p>
             </div>
 
@@ -52,21 +67,24 @@
                     <span class="steps__num">1</span>
                     <h3 class="steps__title">Заполните данные</h3>
                     <p class="steps__text">
-                        Укажите e‑mail, логин, пароль и возраст. Все проверки выполняются на стороне клиента.
+                        Укажите e‑mail, логин, пароль и возраст. Эти данные используются для
+                        входа и защиты аккаунта.
                     </p>
                 </li>
                 <li class="steps__item">
                     <span class="steps__num">2</span>
-                    <h3 class="steps__title">Выберите бонус</h3>
+                    <h3 class="steps__title">Выберите валюту и бонус</h3>
                     <p class="steps__text">
-                        Для примера можно выбрать один из демо‑бонусов BetPro.
+                        Определите удобную валюту счёта и активируйте приветственное
+                        предложение.
                     </p>
                 </li>
                 <li class="steps__item">
                     <span class="steps__num">3</span>
-                    <h3 class="steps__title">Подтвердите согласие</h3>
+                    <h3 class="steps__title">Подтвердите возраст</h3>
                     <p class="steps__text">
-                        Поставьте галочку, что вам есть 18 лет и вы согласны с правилами демо‑сервиса.
+                        Подтвердите, что вам уже исполнилось 18 лет, и ознакомьтесь с
+                        правилами сервиса BetPro.
                     </p>
                 </li>
             </ol>
@@ -79,13 +97,26 @@
                 <div class="form__row">
                     <div class="form__field">
                         <label for="reg-email">E‑mail</label>
-                        <input type="email" id="reg-email" name="email" placeholder="you@example.com" required />
+                        <input
+                                type="email"
+                                id="reg-email"
+                                name="email"
+                                placeholder="you@example.com"
+                                required
+                        />
                         <span class="form__error" data-error-for="reg-email"></span>
                     </div>
 
                     <div class="form__field">
                         <label for="reg-login">Логин</label>
-                        <input type="text" id="reg-login" name="login" placeholder="BetProFan" required minlength="3" />
+                        <input
+                                type="text"
+                                id="reg-login"
+                                name="login"
+                                placeholder="BetProFan"
+                                required
+                                minlength="3"
+                        />
                         <span class="form__error" data-error-for="reg-login"></span>
                     </div>
                 </div>
@@ -93,33 +124,47 @@
                 <div class="form__row">
                     <div class="form__field">
                         <label for="reg-password">Пароль</label>
-                        <input type="password" id="reg-password" name="password" placeholder="Минимум 6 символов" required minlength="6" />
+                        <input
+                                type="password"
+                                id="reg-password"
+                                name="password"
+                                placeholder="Минимум 6 символов"
+                                required
+                                minlength="6"
+                        />
                         <span class="form__error" data-error-for="reg-password"></span>
                     </div>
 
                     <div class="form__field">
                         <label for="reg-age">Возраст</label>
-                        <input type="number" id="reg-age" name="age" placeholder="18" required min="18" />
+                        <input
+                                type="number"
+                                id="reg-age"
+                                name="age"
+                                placeholder="18"
+                                required
+                                min="18"
+                        />
                         <span class="form__error" data-error-for="reg-age"></span>
                     </div>
                 </div>
 
                 <div class="form__row">
                     <div class="form__field">
-                        <label for="reg-currency">Валюта (демо)</label>
+                        <label for="reg-currency">Валюта счёта</label>
                         <select id="reg-currency" name="currency">
-                            <option value="RUB">RUB (демо)</option>
-                            <option value="USD">USD (демо)</option>
-                            <option value="EUR">EUR (демо)</option>
+                            <option value="RUB">RUB</option>
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
                         </select>
                     </div>
 
                     <div class="form__field">
-                        <label for="reg-bonus">Выберите бонус</label>
+                        <label for="reg-bonus">Приветственный бонус</label>
                         <select id="reg-bonus" name="bonus">
-                            <option value="100">100% к первому депозиту</option>
-                            <option value="cashback">Кэшбэк демо‑ставок</option>
-                            <option value="express">Буст на экспрессы</option>
+                            <option value="100">Бонус на первый депозит</option>
+                            <option value="cashback">Кэшбэк для ставок</option>
+                            <option value="express">Бонус на экспрессы</option>
                         </select>
                     </div>
                 </div>
@@ -128,15 +173,20 @@
                     <input type="checkbox" id="reg-rules" required />
                     <span></span>
                     <p>
-                        Мне уже есть 18 лет, и я согласен(на) с
-                        <a href="contacts.html" class="link">правилами демо‑сервиса</a>.
+                        Мне уже есть 18 лет, и я подтверждаю согласие с
+                        <a href="contacts.html" class="link">правилами BetPro</a>.
                     </p>
                 </label>
                 <span class="form__error" data-error-for="reg-rules"></span>
 
-                <button type="submit" class="btn btn--primary form__submit">Создать демо‑аккаунт</button>
+                <button
+                        type="submit"
+                        class="btn btn--primary form__submit"
+                >
+                    Создать аккаунт
+                </button>
                 <p class="form__note">
-                    Данные не отправляются на сервер. Вся логика реализована только на JavaScript.
+                    Все поля обязательны для заполнения.
                 </p>
             </form>
         </div>
@@ -148,9 +198,11 @@
         <div class="footer__col">
             <div class="logo logo--footer">Bet<span>Pro</span></div>
             <p class="footer__text">
-                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+                BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
             </p>
-            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+            <p class="footer__age">
+                18+ Азартные игры могут быть вредны. Играйте ответственно.
+            </p>
         </div>
         <div class="footer__col">
             <h3 class="footer__title">Разделы</h3>
@@ -162,20 +214,57 @@
             </ul>
         </div>
         <div class="footer__col">
-            <h3 class="footer__title">Что показать преподу</h3>
+            <h3 class="footer__title">Сервис BetPro</h3>
             <ul class="footer__list">
-                <li>JS‑валидация формы</li>
-                <li>Пользовательские сообщения об ошибках</li>
-                <li>Чекбокс с правилами</li>
+                <li>Управление аккаунтом</li>
+                <li>Бонусы для игроков</li>
+                <li>Безопасный доступ</li>
             </ul>
         </div>
     </div>
     <div class="footer__bottom">
         <div class="container footer__bottom-inner">
-            <span>© 2025 BetPro Demo.</span>
+            <span>© 2025 BetPro.</span>
             <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
         </div>
     </div>
 </footer>
+
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+    <div class="notifications__header">
+        <span>Уведомления</span>
+        <button
+                class="notifications__close"
+                id="notifications-close"
+                aria-label="Закрыть уведомления"
+        >
+            ×
+        </button>
+    </div>
+    <ul class="notifications__list">
+        <li class="notifications__item notifications__item--unread">
+            <span class="notifications__title">Бонус на первый депозит</span>
+            <span class="notifications__text">
+        Зарегистрируйтесь и активируйте приветственный бонус при пополнении.
+      </span>
+            <span class="notifications__time">только что</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Обновление профиля</span>
+            <span class="notifications__text">
+        Следите за актуальностью контактных данных для безопасного доступа.
+      </span>
+            <span class="notifications__time">сегодня</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Ответственная игра</span>
+            <span class="notifications__text">
+        Играйте в комфортных для себя лимитах и планируйте банкролл.
+      </span>
+            <span class="notifications__time">вчера</span>
+        </li>
+    </ul>
+</div>
 </body>
 </html>

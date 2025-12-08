@@ -12,7 +12,7 @@
 <header class="header">
     <div class="container header__inner">
         <a href="index.html" class="logo">
-            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            <img src="favicon.png" alt="BetPro" class="logo__icon" />
             Bet<span>Pro</span>
         </a>
 
@@ -23,9 +23,24 @@
             <a href="bonuses.html" class="nav__link">Бонусы</a>
             <a href="register.html" class="nav__link">Регистрация</a>
             <a href="contacts.html" class="nav__link">Контакты</a>
+
+            <div
+                    class="nav__notifications-placeholder"
+                    id="nav-notifications-placeholder"
+            ></div>
         </nav>
 
         <div class="header__auth">
+            <button
+                    class="btn-icon notify-btn notify-btn--has-unread"
+                    id="notify-btn"
+                    type="button"
+                    aria-label="Открыть уведомления"
+            >
+                <span class="notify-btn__icon">🔔</span>
+                <span class="notify-btn__dot"></span>
+            </button>
+
             <a class="btn btn--ghost" href="register.html">Войти</a>
             <a class="btn btn--primary" href="register.html">Регистрация</a>
         </div>
@@ -42,7 +57,8 @@
             <div class="section__head">
                 <h1 class="section__title">Предматчевая линия BetPro</h1>
                 <p class="section__subtitle">
-                    Здесь показан пример классической линии: разные виды спорта, турниры и набор матчей с коэффициентами.
+                    Ставки на ближайшие матчи и турниры. Выберите лигу, изучите
+                    коэффициенты и сформируйте купон заранее.
                 </p>
             </div>
 
@@ -140,9 +156,11 @@
         <div class="footer__col">
             <div class="logo logo--footer">Bet<span>Pro</span></div>
             <p class="footer__text">
-                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+                BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
             </p>
-            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+            <p class="footer__age">
+                18+ Азартные игры могут быть вредны. Играйте ответственно.
+            </p>
         </div>
         <div class="footer__col">
             <h3 class="footer__title">Разделы</h3>
@@ -154,20 +172,57 @@
             </ul>
         </div>
         <div class="footer__col">
-            <h3 class="footer__title">Особенности</h3>
+            <h3 class="footer__title">Сервис BetPro</h3>
             <ul class="footer__list">
-                <li>Сетка на CSS Grid</li>
-                <li>Несколько видов спорта</li>
-                <li>Эффект адаптива</li>
+                <li>Предматчевая линия</li>
+                <li>Топ‑турниры и лиги</li>
+                <li>Ставки заранее</li>
             </ul>
         </div>
     </div>
     <div class="footer__bottom">
         <div class="container footer__bottom-inner">
-            <span>© 2025 BetPro Demo.</span>
+            <span>© 2025 BetPro.</span>
             <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
         </div>
     </div>
 </footer>
+
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+    <div class="notifications__header">
+        <span>Уведомления</span>
+        <button
+                class="notifications__close"
+                id="notifications-close"
+                aria-label="Закрыть уведомления"
+        >
+            ×
+        </button>
+    </div>
+    <ul class="notifications__list">
+        <li class="notifications__item notifications__item--unread">
+            <span class="notifications__title">Новые матчи в линии</span>
+            <span class="notifications__text">
+        Свежие футбольные и хоккейные встречи уже доступны для ставок.
+      </span>
+            <span class="notifications__time">только что</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Экспрессы с повышенным коэффициентом</span>
+            <span class="notifications__text">
+        Соберите экспресс из нескольких событий и увеличьте возможный выигрыш.
+      </span>
+            <span class="notifications__time">сегодня</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Не пропустите старт матчей</span>
+            <span class="notifications__text">
+        Следите за временем начала игр и успевайте оформить ставку заранее.
+      </span>
+            <span class="notifications__time">вчера</span>
+        </li>
+    </ul>
+</div>
 </body>
 </html>

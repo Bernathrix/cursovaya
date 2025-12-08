@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-        <html lang="ru">
-        <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>BetPro — Live‑ставки (демо)</title>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BetPro — Live‑ставки</title>
     <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
@@ -12,20 +12,35 @@
 <header class="header">
     <div class="container header__inner">
         <a href="index.html" class="logo">
-            <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+            <img src="favicon.png" alt="BetPro" class="logo__icon" />
             Bet<span>Pro</span>
         </a>
 
         <nav class="nav" id="nav">
-            <a href="index.html" class="nav__link nav__link--active">Главная</a>
-            <a href="live.html" class="nav__link">Live</a>
+            <a href="index.html" class="nav__link">Главная</a>
+            <a href="live.html" class="nav__link nav__link--active">Live</a>
             <a href="line.html" class="nav__link">Линия</a>
             <a href="bonuses.html" class="nav__link">Бонусы</a>
             <a href="register.html" class="nav__link">Регистрация</a>
             <a href="contacts.html" class="nav__link">Контакты</a>
+
+            <div
+                    class="nav__notifications-placeholder"
+                    id="nav-notifications-placeholder"
+            ></div>
         </nav>
 
         <div class="header__auth">
+            <button
+                    class="btn-icon notify-btn notify-btn--has-unread"
+                    id="notify-btn"
+                    type="button"
+                    aria-label="Открыть уведомления"
+            >
+                <span class="notify-btn__icon">🔔</span>
+                <span class="notify-btn__dot"></span>
+            </button>
+
             <a class="btn btn--ghost" href="register.html">Войти</a>
             <a class="btn btn--primary" href="register.html">Регистрация</a>
         </div>
@@ -40,10 +55,10 @@
     <section class="section" id="live">
         <div class="container">
             <div class="section__head">
-                <h1 class="section__title">Live‑ставки (демо‑режим)</h1>
+                <h1 class="section__title">Live‑ставки</h1>
                 <p class="section__subtitle">
-                    Здесь показана работа фильтрации по видам спорта и оформление демо‑ставки через модальное окно.
-                    Все коэффициенты выдуманы, реальные ставки не принимаются.
+                    События в реальном времени: футбол, теннис, киберспорт и другие
+                    дисциплины. Выбирайте исход и добавляйте его в купон одним нажатием.
                 </p>
             </div>
 
@@ -98,12 +113,12 @@
                     </div>
                     <div class="match-card__odds">
                         <button class="odd-btn match-card__bet"
-                                data-selection="JS Warriors победят карту"
+                                data-selection="JS Warriors выиграют карту"
                                 data-odd="1.70">
                             1<br /><span>1.70</span>
                         </button>
                         <button class="odd-btn match-card__bet"
-                                data-selection="CSS Ninjas победят карту"
+                                data-selection="CSS Ninjas выиграют карту"
                                 data-odd="2.10">
                             2<br /><span>2.10</span>
                         </button>
@@ -144,9 +159,11 @@
         <div class="footer__col">
             <div class="logo logo--footer">Bet<span>Pro</span></div>
             <p class="footer__text">
-                BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+                BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
             </p>
-            <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+            <p class="footer__age">
+                18+ Азартные игры могут быть вредны. Играйте ответственно.
+            </p>
         </div>
         <div class="footer__col">
             <h3 class="footer__title">Разделы</h3>
@@ -158,55 +175,57 @@
             </ul>
         </div>
         <div class="footer__col">
-            <h3 class="footer__title">Технологии</h3>
+            <h3 class="footer__title">Сервис BetPro</h3>
             <ul class="footer__list">
-                <li>Фильтрация на JS</li>
-                <li>Модальное окно купона</li>
-                <li>Адаптивная сетка матчей</li>
+                <li>Live‑события</li>
+                <li>Удобный купон</li>
+                <li>Быстрый доступ к линии</li>
             </ul>
         </div>
     </div>
     <div class="footer__bottom">
         <div class="container footer__bottom-inner">
-            <span>© 2025 BetPro Demo.</span>
+            <span>© 2025 BetPro.</span>
             <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
         </div>
     </div>
 </footer>
 
-<!-- Модальное окно ставки только на этой странице -->
-<div class="modal" id="bet-modal" aria-hidden="true">
-    <div class="modal__overlay" id="bet-modal-overlay"></div>
-    <div class="modal__window" role="dialog" aria-modal="true">
-        <button class="modal__close" id="bet-modal-close" aria-label="Закрыть">×</button>
-        <h2 class="modal__title">Оформление демо‑ставки</h2>
-        <p class="modal__subtitle" id="bet-modal-selection">Выберите событие</p>
-
-        <form class="form form--modal" id="bet-form">
-            <div class="form__field">
-                <label>Коэффициент</label>
-                <input type="text" id="bet-modal-odd" readonly />
-            </div>
-            <div class="form__field">
-                <label for="bet-modal-stake">Сумма (демо‑коины)</label>
-                <input type="number" id="bet-modal-stake" min="1" step="1" placeholder="100" required />
-            </div>
-            <div class="form__field">
-                <label>Потенциальный выигрыш (демо)</label>
-                <input type="text" id="bet-modal-potential" readonly />
-            </div>
-            <p class="form__note">
-                Это демонстрационный расчёт. Никаких реальных денег и ставок.
-            </p>
-            <button type="submit" class="btn btn--primary form__submit">Показать результат</button>
-        </form>
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+    <div class="notifications__header">
+        <span>Уведомления</span>
+        <button
+                class="notifications__close"
+                id="notifications-close"
+                aria-label="Закрыть уведомления"
+        >
+            ×
+        </button>
     </div>
+    <ul class="notifications__list">
+        <li class="notifications__item notifications__item--unread">
+            <span class="notifications__title">Live‑матчи уже начались</span>
+            <span class="notifications__text">
+        Выберите события и добавьте их в купон, чтобы оформить ставку.
+      </span>
+            <span class="notifications__time">только что</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Популярный матч</span>
+            <span class="notifications__text">
+        BetPro United — Frontend City сегодня в линии и Live.
+      </span>
+            <span class="notifications__time">сегодня</span>
+        </li>
+        <li class="notifications__item">
+            <span class="notifications__title">Ответственная игра</span>
+            <span class="notifications__text">
+        Устанавливайте лимиты и контролируйте свои ставки.
+      </span>
+            <span class="notifications__time">вчера</span>
+        </li>
+    </ul>
 </div>
-</body>
-</html>
-</title>
-</head>
-<body>
-
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BetPro — бонусы (демо)</title>
+  <title>BetPro — бонусы и акции</title>
   <link rel="icon" type="image/png" href="favicon.png" sizes="32x32" />
   <link rel="stylesheet" href="style.css" />
   <script src="script.js" defer></script>
@@ -12,7 +12,7 @@
 <header class="header">
   <div class="container header__inner">
     <a href="index.html" class="logo">
-      <img src="favicon.png" alt="Логотип BetPro" class="logo__icon" />
+      <img src="favicon.png" alt="BetPro" class="logo__icon" />
       Bet<span>Pro</span>
     </a>
 
@@ -23,9 +23,24 @@
       <a href="bonuses.html" class="nav__link nav__link--active">Бонусы</a>
       <a href="register.html" class="nav__link">Регистрация</a>
       <a href="contacts.html" class="nav__link">Контакты</a>
+
+      <div
+              class="nav__notifications-placeholder"
+              id="nav-notifications-placeholder"
+      ></div>
     </nav>
 
     <div class="header__auth">
+      <button
+              class="btn-icon notify-btn notify-btn--has-unread"
+              id="notify-btn"
+              type="button"
+              aria-label="Открыть уведомления"
+      >
+        <span class="notify-btn__icon">🔔</span>
+        <span class="notify-btn__dot"></span>
+      </button>
+
       <a class="btn btn--ghost" href="register.html">Войти</a>
       <a class="btn btn--primary" href="register.html">Регистрация</a>
     </div>
@@ -40,47 +55,51 @@
   <section class="section" id="bonus">
     <div class="container">
       <div class="section__head">
-        <h1 class="section__title">Бонусные предложения BetPro (демо)</h1>
+        <h1 class="section__title">Бонусы BetPro</h1>
         <p class="section__subtitle">
-          Здесь оформлены примеры бонусов. Они показывают работу карточек, списков и описаний.
-          В реальности эти бонусы не действуют.
+          Приветственные предложения, усиление экспрессов и возврат части
+          проигранных ставок. Выбирайте бонусы, которые подходят под ваш стиль
+          игры.
         </p>
       </div>
 
       <div class="bonus-grid">
         <article class="bonus-card">
-          <h3 class="bonus-card__title">+100% к первому депозиту</h3>
+          <h3 class="bonus-card__title">Бонус на первый депозит</h3>
           <p class="bonus-card__text">
-            Учебный бонус: используется только для демонстрации промо‑блока и верстки условий.
+            Получите дополнительный баланс при первом пополнении и начинайте
+            игру с увеличенным банкроллом.
           </p>
           <ul class="bonus-card__list">
-            <li>Только для новых демо‑пользователей</li>
-            <li>Максимум: 10 000 демо‑коинов</li>
-            <li>Срок действия: 30 дней</li>
+            <li>Начисление до 100% от суммы пополнения</li>
+            <li>Ставки учитываются по установленным правилам отыгрыша</li>
+            <li>Подходит для ставок по линии и Live</li>
           </ul>
         </article>
 
         <article class="bonus-card">
           <h3 class="bonus-card__title">Экспресс‑буст до 50%</h3>
           <p class="bonus-card__text">
-            Пример бонуса для экспресс‑ставок с растущим коэффициентом в зависимости от количества событий.
+            Чем больше событий в экспрессе, тем выше итоговый коэффициент.
+            Собирайте экспрессы и увеличивайте возможный выигрыш.
           </p>
           <ul class="bonus-card__list">
             <li>От 3 событий в купоне</li>
-            <li>Чем больше событий, тем выше буст</li>
-            <li>Действует только в демо‑режиме</li>
+            <li>Постепенное увеличение буста с ростом экспресса</li>
+            <li>Применяется к выигрышным экспресс‑ставкам</li>
           </ul>
         </article>
 
         <article class="bonus-card">
-          <h3 class="bonus-card__title">Кэшбэк демо‑ставок</h3>
+          <h3 class="bonus-card__title">Кэшбэк для активных игроков</h3>
           <p class="bonus-card__text">
-            Классический пример кэшбэка, реализованный как информ‑блок со списком условий.
+            Часть проигранных ставок возвращается на бонусный счёт. Бонус можно
+            использовать для новых ставок.
           </p>
           <ul class="bonus-card__list">
-            <li>До 10% каждую неделю</li>
-            <li>Начисляется в демо‑коинах</li>
-            <li>Не выводится в реальные деньги</li>
+            <li>Начисление кэшбэка раз в неделю</li>
+            <li>Размер процента зависит от активности</li>
+            <li>Бонусные средства доступны для игры</li>
           </ul>
         </article>
       </div>
@@ -93,9 +112,11 @@
     <div class="footer__col">
       <div class="logo logo--footer">Bet<span>Pro</span></div>
       <p class="footer__text">
-        BetPro — учебный макет букмекерской конторы. Используется только в образовательных целях.
+        BetPro — платформа для онлайн‑ставок на спорт и киберспорт.
       </p>
-      <p class="footer__age">18+ Ответственно относитесь к азартным играм.</p>
+      <p class="footer__age">
+        18+ Азартные игры могут быть вредны. Играйте ответственно.
+      </p>
     </div>
     <div class="footer__col">
       <h3 class="footer__title">Разделы</h3>
@@ -107,20 +128,57 @@
       </ul>
     </div>
     <div class="footer__col">
-      <h3 class="footer__title">Для защиты</h3>
+      <h3 class="footer__title">Сервис BetPro</h3>
       <ul class="footer__list">
-        <li>Карточки бонусов</li>
-        <li>Тексты условий</li>
-        <li>Адаптивная сетка</li>
+        <li>Акции и бонусы</li>
+        <li>Усиление экспрессов</li>
+        <li>Программы лояльности</li>
       </ul>
     </div>
   </div>
   <div class="footer__bottom">
     <div class="container footer__bottom-inner">
-      <span>© 2025 BetPro Demo.</span>
+      <span>© 2025 BetPro.</span>
       <a href="#" class="footer__up" id="scroll-top">Наверх ↑</a>
     </div>
   </div>
 </footer>
+
+<!-- Панель уведомлений -->
+<div class="notifications" id="notifications">
+  <div class="notifications__header">
+    <span>Уведомления</span>
+    <button
+            class="notifications__close"
+            id="notifications-close"
+            aria-label="Закрыть уведомления"
+    >
+      ×
+    </button>
+  </div>
+  <ul class="notifications__list">
+    <li class="notifications__item notifications__item--unread">
+      <span class="notifications__title">Новый приветственный бонус</span>
+      <span class="notifications__text">
+        Пополните счёт и активируйте бонус на первый депозит.
+      </span>
+      <span class="notifications__time">только что</span>
+    </li>
+    <li class="notifications__item">
+      <span class="notifications__title">Усиленные экспрессы</span>
+      <span class="notifications__text">
+        Соберите экспресс минимум из трёх событий и получайте повышенный коэффициент.
+      </span>
+      <span class="notifications__time">сегодня</span>
+    </li>
+    <li class="notifications__item">
+      <span class="notifications__title">Кэшбэк активным игрокам</span>
+      <span class="notifications__text">
+        Часть проигранных ставок возвращается на бонусный баланс.
+      </span>
+      <span class="notifications__time">вчера</span>
+    </li>
+  </ul>
+</div>
 </body>
 </html>
