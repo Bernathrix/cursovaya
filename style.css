@@ -1200,3 +1200,28 @@ textarea {
         height: 150px;
     }
 }
+/* Тень у шапки при прокрутке */
+.header--scrolled {
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+    background: radial-gradient(circle at top, #121528 0, #050814 60%, #020308 100%);
+}
+
+/* Кнопка "Наверх" — делаем появление/скрытие */
+.footer__up {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-fast);
+}
+
+.footer__up--visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* На всякий случай — базовый стиль иконки колокольчика */
+.notify-btn__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s ease-out;
+}

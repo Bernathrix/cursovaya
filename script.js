@@ -1,313 +1,311 @@
-// Общий скрипт для всех страниц BetPro
-document.addEventListener("DOMContentLoaded", () => {
-    /* Бургер-меню */
-    const burger = document.getElementById("burger");
-    const nav = document.getElementById("nav");
+ document.addEventListener('DOMContentLoaded', () => {
+        const docEl = document.documentElement;
+        const header = document.querySelector('.header');
+        const body = document.body;
 
-    if (burger && nav) {
-        burger.addEventListener("click", () => {
-            nav.classList.toggle("nav--open");
-        });
+     const burger = document.getElementById("burger");
+     const nav = document.getElementById("nav");
 
-        nav.querySelectorAll("a").forEach((link) => {
-            link.addEventListener("click", () => {
-                nav.classList.remove("nav--open");
-            });
-        });
-    }
+     if (burger && nav) {
+         burger.addEventListener("click", () => {
+             nav.classList.toggle("nav--open");
+         });
 
-    /* Уведомления: перенос кнопки и панель */
-    const notifyBtn = document.getElementById("notify-btn");
-    const headerAuth = document.querySelector(".header__auth");
-    const navPlaceholder = document.getElementById("nav-notifications-placeholder");
-    const notificationsPanel = document.getElementById("notifications");
-    const notificationsClose = document.getElementById("notifications-close");
+         nav.querySelectorAll("a").forEach((link) => {
+             link.addEventListener("click", () => {
+                 nav.classList.remove("nav--open");
+             });
+         });
+     }
+        const headerAuth = document.querySelector('.header__auth');
+        const navNotifyPlaceholder = document.querySelector('#nav-notifications-placeholder');
 
-    function placeNotifyBtn() {
-        if (!notifyBtn || !headerAuth || !navPlaceholder) return;
-        const isMobile = window.matchMedia("(max-width: 768px)").matches;
+        const notifyBtn = document.querySelector('#notify-btn');
+        const notifyIcon = notifyBtn ? notifyBtn.querySelector('.notify-btn__icon') : null;
+        const notificationsPanel = document.querySelector('#notifications');
+        const notificationsClose = document.querySelector('#notifications-close');
 
-        if (isMobile) {
-            if (!navPlaceholder.contains(notifyBtn)) {
-                navPlaceholder.appendChild(notifyBtn);
-            }
-        } else {
-            if (!headerAuth.contains(notifyBtn)) {
-                headerAuth.prepend(notifyBtn);
+        const scrollTopLink = document.querySelector('#scroll-top');
+
+        const tabs = document.querySelectorAll('.tabs__btn');
+        const matches = document.querySelectorAll('.match-card');
+        const registrationForm = document.querySelector('#registration-form');
+        const contactForm = document.querySelector('#contact-form');
+
+
+        // ===== 2. Перемещение кнопки уведомлений в бургер на мобилке =====
+        function updateNotifyPlacement() {
+            if (!notifyBtn || !navNotifyPlaceholder || !headerAuth) return;
+
+            if (window.innerWidth <= 768) {
+                // переносим колокольчик в меню
+                if (!navNotifyPlaceholder.contains(notifyBtn)) {
+                    navNotifyPlaceholder.appendChild(notifyBtn);
+                }
+            } else {
+                // возвращаем в шапку
+                if (!headerAuth.contains(notifyBtn)) {
+                    headerAuth.insertBefore(notifyBtn, headerAuth.firstChild);
+                }
             }
         }
-    }
 
-    placeNotifyBtn();
-    window.addEventListener("resize", placeNotifyBtn);
+        window.addEventListener('resize', updateNotifyPlacement);
+        updateNotifyPlacement();
 
-    function openNotifications() {
-        if (!notificationsPanel) return;
-        notificationsPanel.classList.add("notifications--open");
-        if (notifyBtn) {
-            notifyBtn.classList.remove("notify-btn--has-unread");
+        // ===== 3. JS‑анимация колокольчика (практика 14: JS‑анимации) =====
+        let notifyPulseId = null;
+        let pulseAngle = 0;
+
+        function startNotifyPulse() {
+            if (!notifyIcon || notifyPulseId !== null) return;
+
+            const amplitude = 0.07; // «размах» пульсации
+            const baseScale = 1;
+
+            function frame() {
+                pulseAngle += 0.12;
+                const scale = baseScale + Math.sin(pulseAngle) * amplitude;
+                notifyIcon.style.transform = `scale(${scale})`;
+                notifyPulseId = requestAnimationFrame(frame);
+            }
+
+            notifyPulseId = requestAnimationFrame(frame);
         }
-    }
 
-    function closeNotifications() {
-        if (!notificationsPanel) return;
-        notificationsPanel.classList.remove("notifications--open");
-    }
+        function stopNotifyPulse() {
+            if (!notifyIcon) return;
+            if (notifyPulseId !== null) {
+                cancelAnimationFrame(notifyPulseId);
+                notifyPulseId = null;
+            }
+            notifyIcon.style.transform = '';
+        }
 
-    if (notifyBtn && notificationsPanel) {
-        notifyBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            if (notificationsPanel.classList.contains("notifications--open")) {
+        // запускаем пульсацию, если есть непросмотренные уведомления
+        if (notifyBtn && notifyBtn.classList.contains('notify-btn--has-unread')) {
+            startNotifyPulse();
+        }
+
+        // ===== 4. Панель уведомлений + кастомное событие (практика 14) =====
+        function openNotifications() {
+            if (!notificationsPanel) return;
+            notificationsPanel.classList.add('notifications--open');
+
+            if (notifyBtn) {
+                notifyBtn.classList.remove('notify-btn--has-unread');
+            }
+            stopNotifyPulse();
+
+            // пользовательское событие — просто как пример
+            document.dispatchEvent(
+                new CustomEvent('betpro:notificationsOpened', {
+                    detail: { openedAt: new Date().toISOString() }
+                })
+            );
+        }
+
+        function closeNotifications() {
+            notificationsPanel && notificationsPanel.classList.remove('notifications--open');
+        }
+
+        notifyBtn &&
+        notifyBtn.addEventListener('click', () => {
+            if (!notificationsPanel) return;
+            const isOpen = notificationsPanel.classList.contains('notifications--open');
+            if (isOpen) {
                 closeNotifications();
             } else {
                 openNotifications();
             }
         });
-    }
 
-    if (notificationsClose) {
-        notificationsClose.addEventListener("click", (e) => {
-            e.stopPropagation();
-            closeNotifications();
+        notificationsClose &&
+        notificationsClose.addEventListener('click', closeNotifications);
+
+        // закрытие по клику вне панели
+        document.addEventListener('click', (evt) => {
+            if (!notificationsPanel || !notifyBtn) return;
+            if (!notificationsPanel.classList.contains('notifications--open')) return;
+
+            const target = evt.target;
+            if (!notificationsPanel.contains(target) && !notifyBtn.contains(target)) {
+                closeNotifications();
+            }
         });
-    }
 
-    document.addEventListener("click", (e) => {
-        if (!notificationsPanel) return;
-        if (!notificationsPanel.classList.contains("notifications--open")) return;
+        // ===== 5. Работа с прокруткой и размерами окна (практика 13) =====
 
-        const target = e.target;
-        const clickedInside = notificationsPanel.contains(target);
-        const clickedButton =
-            notifyBtn && (notifyBtn === target || notifyBtn.contains(target));
+        // добавляем тень шапке после прокрутки
+        function updateScrollState() {
+            const scrolled = window.pageYOffset || docEl.scrollTop;
+            const viewportHeight = docEl.clientHeight;
 
-        if (!clickedInside && !clickedButton) {
-            closeNotifications();
+            if (header) {
+                if (scrolled > 10) {
+                    header.classList.add('header--scrolled');
+                } else {
+                    header.classList.remove('header--scrolled');
+                }
+            }
+
+            // показываем ссылку «Наверх», когда прокрутили больше половины экрана
+            if (scrollTopLink) {
+                if (scrolled > viewportHeight / 2) {
+                    scrollTopLink.classList.add('footer__up--visible');
+                } else {
+                    scrollTopLink.classList.remove('footer__up--visible');
+                }
+            }
         }
-    });
 
-    /* Фильтр матчей по виду спорта (live.html) */
-    const filterButtons = document.querySelectorAll(".tabs__btn");
-    const matchCards = document.querySelectorAll(".match-card");
+        window.addEventListener('scroll', updateScrollState);
+        updateScrollState();
 
-    if (filterButtons.length && matchCards.length) {
-        filterButtons.forEach((btn) => {
-            btn.addEventListener("click", () => {
-                const filter = btn.dataset.filter || "all";
+        // Плавный скролл наверх вручную через requestAnimationFrame
+        if (scrollTopLink) {
+            scrollTopLink.addEventListener('click', (event) => {
+                // отменяем действие браузера по умолчанию (практика 14 — preventDefault)
+                event.preventDefault();
 
-                filterButtons.forEach((b) => b.classList.remove("tabs__btn--active"));
-                btn.classList.add("tabs__btn--active");
+                const startY = window.pageYOffset || docEl.scrollTop;
+                const duration = 600; // мс
+                const startTime = performance.now();
 
-                matchCards.forEach((card) => {
-                    const sport = card.dataset.sport;
-                    if (filter === "all" || sport === filter) {
-                        card.classList.remove("match-card--hidden");
-                    } else {
-                        card.classList.add("match-card--hidden");
+                function scrollFrame(currentTime) {
+                    const time = Math.min(1, (currentTime - startTime) / duration);
+                    const eased = 1 - Math.pow(1 - time, 3); // easeOutCubic
+                    const newY = startY * (1 - eased);
+
+                    window.scrollTo(0, newY);
+
+                    if (time < 1) {
+                        requestAnimationFrame(scrollFrame);
                     }
+                }
+
+                if (startY > 0) {
+                    requestAnimationFrame(scrollFrame);
+                }
+            });
+        }
+
+        // ===== 6. Фильтр событий на странице Live (табы) =====
+        if (tabs.length && matches.length) {
+            tabs.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const filter = btn.dataset.filter || 'all';
+
+                    tabs.forEach((b) => b.classList.remove('tabs__btn--active'));
+                    btn.classList.add('tabs__btn--active');
+
+                    matches.forEach((card) => {
+                        const sport = card.dataset.sport;
+                        if (filter === 'all' || filter === sport) {
+                            card.classList.remove('match-card--hidden');
+                        } else {
+                            card.classList.add('match-card--hidden');
+                        }
+                    });
                 });
             });
-        });
-    }
-
-    /* Модальное окно ставки (live.html) */
-    const betModal = document.getElementById("bet-modal");
-    const betModalOverlay = document.getElementById("bet-modal-overlay");
-    const betModalClose = document.getElementById("bet-modal-close");
-
-    const betSelectionEl = document.getElementById("bet-modal-selection");
-    const betOddEl = document.getElementById("bet-modal-odd");
-    const betStakeInput = document.getElementById("bet-modal-stake");
-    const betPotentialEl = document.getElementById("bet-modal-potential");
-    const betForm = document.getElementById("bet-form");
-
-    function openBetModal(selection, odd) {
-        if (!betModal) return;
-        const safeOdd = !isNaN(odd) ? odd : 1;
-
-        betModal.classList.add("modal--open");
-        betModal.setAttribute("aria-hidden", "false");
-
-        if (betSelectionEl) betSelectionEl.textContent = selection;
-        if (betOddEl) betOddEl.value = safeOdd.toFixed(2);
-        if (betStakeInput) {
-            betStakeInput.value = "";
-            betStakeInput.focus();
         }
-        if (betPotentialEl) betPotentialEl.value = "";
-    }
 
-    function closeBetModal() {
-        if (!betModal) return;
-        betModal.classList.remove("modal--open");
-        betModal.setAttribute("aria-hidden", "true");
-    }
+        // ===== 7. Валидация формы регистрации =====
+        if (registrationForm) {
+            registrationForm.addEventListener('submit', (event) => {
+                event.preventDefault();
 
-    if (betModalOverlay) {
-        betModalOverlay.addEventListener("click", closeBetModal);
-    }
-    if (betModalClose) {
-        betModalClose.addEventListener("click", closeBetModal);
-    }
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-            closeBetModal();
-        }
-    });
+                let isValid = true;
 
-    document.querySelectorAll(".match-card__bet").forEach((btn) => {
-        btn.addEventListener("click", () => {
-            const selection = btn.dataset.selection || "Неизвестное событие";
-            const odd = parseFloat(btn.dataset.odd || "1");
-            openBetModal(selection, odd);
-        });
-    });
+                function setError(id, message) {
+                    const field = registrationForm.querySelector('#' + id);
+                    const errorEl = registrationForm.querySelector(
+                        `[data-error-for="${id}"]`
+                    );
+                    if (!field || !errorEl) return;
 
-    function updatePotential() {
-        if (!betOddEl || !betStakeInput || !betPotentialEl) return;
-        const odd = parseFloat((betOddEl.value || "").replace(",", "."));
-        const stake = parseFloat(betStakeInput.value);
-        if (!isNaN(odd) && !isNaN(stake) && stake > 0) {
-            const win = odd * stake;
-            betPotentialEl.value = win.toFixed(2);
-        } else {
-            betPotentialEl.value = "";
-        }
-    }
-
-    if (betStakeInput) {
-        betStakeInput.addEventListener("input", updatePotential);
-    }
-
-    if (betForm) {
-        betForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            updatePotential();
-            if (!betStakeInput || !betPotentialEl) return;
-
-            if (!betStakeInput.value || parseFloat(betStakeInput.value) <= 0) {
-                alert("Укажите корректную сумму ставки.");
-                return;
-            }
-
-            alert(
-                "Ставка оформлена!\n\n" +
-                "Сумма: " +
-                betStakeInput.value +
-                "\n" +
-                "Потенциальный выигрыш: " +
-                (betPotentialEl.value || "—") +
-                "."
-            );
-            closeBetModal();
-        });
-    }
-
-    /* Валидация формы регистрации (register.html) */
-    const regForm = document.getElementById("registration-form");
-    if (regForm) {
-        regForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-
-            const email = document.getElementById("reg-email");
-            const login = document.getElementById("reg-login");
-            const password = document.getElementById("reg-password");
-            const age = document.getElementById("reg-age");
-            const rules = document.getElementById("reg-rules");
-
-            let isValid = true;
-
-            function setError(input, message) {
-                if (!input) return;
-                const id = input.id;
-                const errorEl = regForm.querySelector(`[data-error-for="${id}"]`);
-                if (errorEl) {
-                    errorEl.textContent = message || "";
+                    if (message) {
+                        isValid = false;
+                        field.classList.add('field--error');
+                        errorEl.textContent = message;
+                    } else {
+                        field.classList.remove('field--error');
+                        errorEl.textContent = '';
+                    }
                 }
-                if (message) {
-                    isValid = false;
-                }
-            }
 
-            ["reg-email", "reg-login", "reg-password", "reg-age", "reg-rules"].forEach(
-                (id) => {
-                    const errorEl = regForm.querySelector(`[data-error-for="${id}"]`);
-                    if (errorEl) errorEl.textContent = "";
-                }
-            );
+                const email = registrationForm.querySelector('#reg-email');
+                const login = registrationForm.querySelector('#reg-login');
+                const password = registrationForm.querySelector('#reg-password');
+                const age = registrationForm.querySelector('#reg-age');
+                const rules = registrationForm.querySelector('#reg-rules');
 
-            if (email) {
+                // простая проверка email
                 if (!email.value.trim()) {
-                    setError(email, "Введите e‑mail.");
-                } else if (!email.value.includes("@")) {
-                    setError(email, "Некорректный e‑mail.");
+                    setError('reg-email', 'Укажите e‑mail.');
+                } else if (!/^\S+@\S+\.\S+$/.test(email.value.trim())) {
+                    setError('reg-email', 'Некорректный формат e‑mail.');
+                } else {
+                    setError('reg-email', '');
                 }
-            }
 
-            if (login) {
                 if (!login.value.trim()) {
-                    setError(login, "Введите логин.");
+                    setError('reg-login', 'Укажите логин.');
                 } else if (login.value.trim().length < 3) {
-                    setError(login, "Минимум 3 символа.");
+                    setError('reg-login', 'Логин должен быть не короче 3 символов.');
+                } else {
+                    setError('reg-login', '');
                 }
-            }
 
-            if (password) {
                 if (!password.value) {
-                    setError(password, "Введите пароль.");
+                    setError('reg-password', 'Укажите пароль.');
                 } else if (password.value.length < 6) {
-                    setError(password, "Минимум 6 символов.");
+                    setError('reg-password', 'Пароль должен быть не короче 6 символов.');
+                } else {
+                    setError('reg-password', '');
                 }
-            }
 
-            if (age) {
                 const ageValue = parseInt(age.value, 10);
                 if (!age.value) {
-                    setError(age, "Укажите возраст.");
-                } else if (isNaN(ageValue) || ageValue < 18) {
-                    setError(age, "Только для пользователей 18+.");
+                    setError('reg-age', 'Укажите возраст.');
+                } else if (Number.isNaN(ageValue) || ageValue < 18) {
+                    setError('reg-age', 'Ставки доступны только пользователям 18+. ');
+                } else {
+                    setError('reg-age', '');
                 }
-            }
 
-            if (rules && !rules.checked) {
-                const errorEl = regForm.querySelector('[data-error-for="reg-rules"]');
-                if (errorEl) {
-                    errorEl.textContent = "Необходимо согласие с правилами.";
+                const rulesError = registrationForm.querySelector(
+                    '[data-error-for="reg-rules"]'
+                );
+                if (!rules.checked) {
+                    isValid = false;
+                    rulesError.textContent = 'Необходимо подтвердить согласие с правилами.';
+                } else {
+                    rulesError.textContent = '';
                 }
-                isValid = false;
-            }
 
-            if (!isValid) return;
+                if (isValid) {
+                    alert('Регистрация успешно отправлена. В ближайшее время с вами свяжется BetPro.');
+                    registrationForm.reset();
+                }
+            });
+        }
 
-            alert("Аккаунт BetPro успешно создан.");
-            regForm.reset();
-        });
-    }
+        // ===== 8. Обратная связь на странице контактов =====
+        if (contactForm) {
+            contactForm.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = contactForm.querySelector('#contact-name');
+                const message = contactForm.querySelector('#contact-message');
 
-    /* Форма обратной связи (contacts.html) */
-    const contactForm = document.getElementById("contact-form");
-    if (contactForm) {
-        contactForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const name = document.getElementById("contact-name");
-            const message = document.getElementById("contact-message");
-            if (!name || !message) return;
-            if (!name.value.trim() || !message.value.trim()) {
-                alert("Заполните имя и сообщение.");
-                return;
-            }
+                if (!name.value.trim() || !message.value.trim()) {
+                    alert('Пожалуйста, заполните имя и сообщение.');
+                    return;
+                }
 
-            alert("Спасибо за сообщение, " + name.value + "!");
-            contactForm.reset();
-        });
-    }
-
-    /* Кнопка "Наверх" */
-    const scrollTopBtn = document.getElementById("scroll-top");
-    if (scrollTopBtn) {
-        scrollTopBtn.addEventListener("click", (e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: "smooth" });
-        });
-    }
-});
+                alert('Сообщение отправлено. Поддержка BetPro ответит вам по указанным данным.');
+                contactForm.reset();
+            });
+        }
+    });
